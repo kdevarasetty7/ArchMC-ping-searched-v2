@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchMC Ping Radar · Global Proxy Latency</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="top-row">
+        <span class="eyebrow">ARCHMC PING RADAR · INSPIRED BY HEOWOIBLERIEMC</span>
+        <button type="button" id="retestPingBtn" class="retest-btn">⚡ Re-Scan All Regions</button>
+      </div>
+      <h1>ARCHMC REGIONAL PING</h1>
+      <p>
+        Click any region or glowing node on the map to check live latency and copy the best ArchMC proxy IP.
+      </p>
+    </header>
+
+    <main class="map-panel">
+      <div class="map-layout">
+        <div class="world-map-box">
+          <svg id="worldMapSvg" viewBox="0 0 800 380" width="100%" height="100%" xmlns="http://w3.org">
+            <g stroke="#101b30" stroke-width="1">
+              <line x1="0" y1="76" x2="800" y2="76" />
+              <line x1="0" y1="152" x2="800" y2="152" />
+              <line x1="0" y1="228" x2="800" y2="228" />
+              <line x1="0" y1="304" x2="800" y2="304" />
+              <line x1="160" y1="0" x2="160" y2="380" />
+              <line x1="320" y1="0" x2="320" y2="380" />
+              <line x1="480" y1="0" x2="480" y2="380" />
+              <line x1="640" y1="0" x2="640" y2="380" />
+            </g>
+
+            <!-- North America -->
+            <g class="map-region" data-region="na" id="zone-na">
+              <path d="M85,55 L215,48 L255,95 L220,165 L165,185 L125,155 L95,105 Z" />
+              <path d="M235,35 L295,28 L310,65 L260,72 Z" />
+            </g>
+
+            <!-- South America -->
+            <g class="map-region" data-region="na" id="zone-sa">
+              <path d="M215,205 L275,215 L295,275 L255,345 L225,335 L210,260 Z" />
+            </g>
+
+            <!-- Europe -->
+            <g class="map-region" data-region="eu" id="zone-eu">
+              <path d="M365,55 L465,48 L490,105 L445,135 L375,130 L358,92 Z" />
+            </g>
+
+            <!-- Africa -->
+            <g class="map-region" data-region="eu" id="zone-af">
+              <path d="M370,150 L455,152 L485,220 L445,305 L405,300 L380,225 Z" />
+            </g>
+
+            <!-- Asia -->
+            <g class="map-region" data-region="as" id="zone-as">
+              <path d="M495,52 L685,55 L715,125 L665,185 L575,190 L515,150 L492,105 Z" />
+            </g>
+
+            <!-- Oceania / Australia -->
+            <g class="map-region" data-region="au" id="zone-au">
+              <path d="M625,245 L715,242 L735,295 L695,325 L635,315 L618,280 Z" />
+              <path d="M748,315 L768,312 L762,338 L742,335 Z" />
+            </g>
+
+            <!-- Connection Arcs -->
+            <g fill="none" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.5" stroke-dasharray="4 4">
+              <path d="M185,115 Q300,45 420,95" />
+              <path d="M420,95 Q515,65 615,140" />
+              <path d="M615,140 Q665,205 685,285" />
+            </g>
+
+            <!-- Server Pin Nodes -->
+            <g class="map-pin" data-region="na" id="pin-na" transform="translate(185, 115)">
+              <circle class="pulse-ring" r="14" />
+              <circle class="core-dot" r="5.5" />
+              <text y="-12" text-anchor="middle">NA · US</text>
+            </g>
+
+            <g class="map-pin" data-region="eu" id="pin-eu" transform="translate(420, 95)">
+              <circle class="pulse-ring" r="14" />
+              <circle class="core-dot" r="5.5" />
+              <text y="-12" text-anchor="middle">EU · DE</text>
+            </g>
+
+            <g class="map-pin" data-region="as" id="pin-as" transform="translate(615, 140)">
+              <circle class="pulse-ring" r="14" />
+              <circle class="core-dot" r="5.5" />
+              <text y="-12" text-anchor="middle">AS · SG</text>
+            </g>
+
+            <g class="map-pin" data-region="au" id="pin-au" transform="translate(685, 285)">
+              <circle class="pulse-ring" r="14" />
+              <circle class="core-dot" r="5.5" />
+              <text y="-12" text-anchor="middle">AU · SYD</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="region-detail-card">
+          <div>
+            <div class="detail-top">
+              <span class="detail-badge" id="detailStatus">SELECTED REGION</span>
+              <span class="ping-pill-big" id="detailPing">-- ms</span>
+            </div>
+            <h2 id="detailName">Oceania / Australia</h2>
+            <p class="detail-loc" id="detailLocation">Sydney, NSW · Closest to AU/NZ</p>
+
+            <div class="detail-ip-box">
+              <code id="detailIp">au.arch.mc</code>
+              <button type="button" id="copyRegionIpBtn" class="copy-btn">Copy IP</button>
+            </div>
+          </div>
+
+          <div class="region-mini-list" id="regionMiniList"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Regional ping concept by
+      <a href="https://github.com" target="_blank" rel="noopener"><strong>HeowoiblerieMC (Heowiee)</strong></a>
+      (used with permission).
+    </footer>
+  </div>
+
+  <script src="js/ping.js"></script>
+</body>
+</html>
