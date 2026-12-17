@@ -1,8 +1,8 @@
-# 📶 ArchMC Ping Map
+# 📶 ArchMC Ping Map (v2)
 
 Check what ping to expect on ArchMC from your part of the world.
 
-**[🗺️ Open the interactive map](https://heowoibleriemc.github.io/ArchMC-ping-searched/)**
+**[🗺️ Open the interactive map](https://heowoibleriemc.github.io/archmc-ping-searched-v2/)**
 
 - Hover or tap a country to see its ping
 - Zoom in to see city names
@@ -22,7 +22,7 @@ Check what ping to expect on ArchMC from your part of the world.
 
 ## About the data
 
-This research uses purchased Minecraft, not a cracked client. City values come from the region files in this repo and are estimates unless otherwise noted. Actual ping varies with your ISP and routing.
+This research uses purchased Minecraft, not a cracked client. City values come from the region files in [HeowoiblerieMC/ArchMC-ping-searched](https://github.com/HeowoiblerieMC/ArchMC-ping-searched) and are estimates unless otherwise noted. Actual ping varies with your ISP and routing.
 
 Entries marked **(guess)**, including Africa and countries without city data, are rough estimates generated with Claude and have not been measured.
 
